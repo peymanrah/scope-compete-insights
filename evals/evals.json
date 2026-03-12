@@ -1,0 +1,42 @@
+{
+  "skill_name": "scope-compete-insights",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I have a SCOPE job that outputs security telemetry data to an .ss file at https://cosmos-portal.example.com/streams/SecurityCompete/FinalResult.ss — I need to understand which CrowdStrike and Palo Alto products our users are installing. Can you pull the data and show me a breakdown of their installs vs Microsoft Defender? The audience is my director so keep it executive-level. Give me both a markdown summary and a Word doc I can attach to an email.",
+      "expected_output": "Skill should: (1) ask clarifying questions about column names if needed, (2) attempt MCP fetch then Playwright+Edge auth, (3) download and parse the data, (4) run competitive analysis filtered to CrowdStrike and Palo Alto, (5) generate plots and both MD + DOCX reports with executive summary",
+      "files": [],
+      "assertions": [
+        {"text": "follows-tiered-acquisition: Attempts MCP first, then Playwright+Edge, then scope.exe as fallback"},
+        {"text": "asks-minimal-questions: Does not re-ask for URL, competitors, or format since they are provided"},
+        {"text": "uses-edge-not-chrome: Specifies Edge browser (channel=msedge) for authentication"},
+        {"text": "generates-dual-format: Plans to produce both Markdown and DOCX outputs"},
+        {"text": "executive-tone: Report targets director-level audience"}
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I already downloaded a CSV from our Cosmos compete pipeline — it's at FinalResult.csv in my project folder. The columns are AppName, InstallCount, UserSegment, and ReportDate. I want to see the full competitive landscape across all major security vendors — market share, trends over time, and which user segments are most at risk of switching to competitors. Generate a newsletter-style report.",
+      "expected_output": "Skill should: (1) skip data acquisition (file already exists), (2) use provided column names directly, (3) run all 8 default queries including trends and segment analysis, (4) generate plots with all chart types, (5) produce newsletter-style MD + DOCX with executive summary and detailed findings",
+      "files": ["FinalResult.csv"],
+      "assertions": [
+        {"text": "skips-acquisition: Recognizes the CSV exists locally and skips to analysis phase"},
+        {"text": "uses-column-map: Correctly maps AppName, InstallCount, UserSegment, ReportDate without asking"},
+        {"text": "runs-all-queries: Plans trends, segments, and all default competitive queries"},
+        {"text": "newsletter-format: Output styled as a newsletter with executive summary"}
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "hey can you check our scope output for any new security products that showed up in the last month? specifically interested in any google or sentinelone stuff thats gaining traction. the data is at https://internal.cosmos.net/streams/weekly_compete.ss and i need to auth with my work account. dont need a fancy report just show me the numbers",
+      "expected_output": "Skill should: (1) recognize this as a scope-compete-insights task despite casual phrasing, (2) authenticate via Edge for the internal URL, (3) focus analysis on Google Security and SentinelOne specifically, (4) run the new_competitor_detections query for last 30 days, (5) present results in a concise format (minimal report, focus on numbers)",
+      "files": [],
+      "assertions": [
+        {"text": "handles-casual-tone: Recognizes the request despite informal language"},
+        {"text": "narrows-competitors: Focuses on Google Security and SentinelOne specifically"},
+        {"text": "minimal-output: Respects 'just show me the numbers' — concise, not full report"},
+        {"text": "triggers-auth-flow: Identifies that Edge browser auth is needed"}
+      ]
+    }
+  ]
+}
